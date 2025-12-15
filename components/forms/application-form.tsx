@@ -17,6 +17,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { postJson } from '@/lib/api';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const optionalUrl = z
   .string()
@@ -42,6 +43,7 @@ type ApplicationValues = z.infer<typeof applicationSchema>;
 export function ApplicationForm({ defaultRole }: { defaultRole?: string }) {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [error, setError] = useState<string | null>(null);
+  const isSubmitting = status === 'submitting';
 
   const form = useForm<ApplicationValues>({
     resolver: zodResolver(applicationSchema),
@@ -71,7 +73,11 @@ export function ApplicationForm({ defaultRole }: { defaultRole?: string }) {
   return (
     <div className="glass border-white/10 p-6" id="apply">
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        <form
+          onSubmit={form.handleSubmit(onSubmit)}
+          className="space-y-6"
+          aria-busy={isSubmitting}
+        >
           <div className="grid gap-4 md:grid-cols-2">
             <FormField
               control={form.control}
@@ -185,8 +191,15 @@ export function ApplicationForm({ defaultRole }: { defaultRole?: string }) {
             </p>
           )}
 
-          <Button type="submit" disabled={status === 'submitting'}>
-            {status === 'submitting' ? 'Submitting...' : 'Send application'}
+          {isSubmitting && (
+            <div className="grid gap-2">
+              <Skeleton className="h-2.5 w-1/2 bg-white/10" />
+              <Skeleton className="h-2.5 w-3/4 bg-white/10" />
+            </div>
+          )}
+
+          <Button type="submit" disabled={isSubmitting} className="smooth-hover">
+            {isSubmitting ? 'Submitting...' : 'Send application'}
           </Button>
         </form>
       </Form>

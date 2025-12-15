@@ -57,7 +57,7 @@ const milestones = [
 export default function StudioPage() {
   return (
     <div className="space-y-20 pb-20 pt-12">
-      <section className="section space-y-5">
+      <section className="section space-y-5 fade-up">
         <Badge className="bg-white/10 text-white">Remote-first studio</Badge>
         <h1 className="text-4xl font-semibold text-white sm:text-5xl">
           How we build at Pookie Studios
@@ -80,7 +80,7 @@ export default function StudioPage() {
         </div>
         <div className="grid gap-6 md:grid-cols-2">
           {philosophy.map((item) => (
-            <Card key={item.title} className="grid-card">
+            <Card key={item.title} className="grid-card fade-up">
               <CardHeader>
                 <CardTitle className="text-xl text-white">
                   {item.title}
@@ -107,7 +107,7 @@ export default function StudioPage() {
           {tools.map((tool) => (
             <div
               key={tool}
-              className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-slate-200"
+              className="fade-up flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-slate-200"
             >
               <span className="h-2 w-2 rounded-full bg-indigo-400" />
               {tool}
@@ -125,7 +125,7 @@ export default function StudioPage() {
             Recent progress
           </h2>
         </div>
-        <div className="glass grid gap-6 border-white/10 p-6 md:grid-cols-2">
+        <div className="glass fade-up grid gap-6 border-white/10 p-6 md:grid-cols-2">
           {milestones.map((milestone) => (
             <div
               key={milestone.label}

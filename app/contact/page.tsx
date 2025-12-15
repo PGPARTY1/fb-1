@@ -29,7 +29,7 @@ export default function ContactPage({
 
   return (
     <div className="space-y-12 pb-20 pt-12">
-      <section className="section space-y-4">
+      <section className="section space-y-4 fade-up">
         <p className="text-sm uppercase tracking-[0.2em] text-slate-300">
           Contact
         </p>
@@ -42,7 +42,7 @@ export default function ContactPage({
         </p>
       </section>
 
-      <section className="section grid gap-10 lg:grid-cols-[2fr_1fr]">
+      <section className="section grid gap-10 lg:grid-cols-[2fr_1fr] fade-up">
         <ContactForm presetReason={presetReason} />
         <div className="space-y-6 rounded-2xl border border-white/10 bg-white/5 p-6">
           <p className="text-sm uppercase tracking-[0.2em] text-slate-300">

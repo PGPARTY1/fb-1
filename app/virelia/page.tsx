@@ -43,7 +43,7 @@ export default function VireliaPage() {
     <div className="space-y-20 pb-20 pt-12">
       <section className="section">
         <div className="grid items-center gap-12 lg:grid-cols-2">
-          <div className="space-y-5">
+          <div className="space-y-5 fade-up">
             <Badge className="bg-indigo-500/20 text-indigo-100">
               Narrative Action-Adventure
             </Badge>
@@ -71,7 +71,7 @@ export default function VireliaPage() {
               </Button>
             </div>
           </div>
-          <div className="glass relative overflow-hidden p-6">
+          <div className="glass fade-up-delayed relative overflow-hidden p-6">
             <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 via-transparent to-emerald-500/10" />
             <div className="relative flex h-full flex-col justify-between gap-6">
               <div className="flex items-center gap-3">
@@ -115,7 +115,7 @@ export default function VireliaPage() {
         </div>
         <div className="grid gap-6 md:grid-cols-2">
           {pillars.map((pillar) => (
-            <Card key={pillar.title} className="grid-card">
+            <Card key={pillar.title} className="grid-card fade-up">
               <CardHeader>
                 <CardTitle className="text-xl text-white">
                   {pillar.title}
@@ -142,7 +142,7 @@ export default function VireliaPage() {
           {tech.map((item) => (
             <div
               key={item}
-              className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200"
+              className="fade-up flex items-center gap-3 rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200"
             >
               <span className="h-2 w-2 rounded-full bg-emerald-400" />
               {item}
@@ -177,7 +177,7 @@ export default function VireliaPage() {
             {[1, 2, 3].map((item) => (
               <div
                 key={item}
-                className="flex h-20 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-slate-400"
+                className="fade-up flex h-20 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-slate-400"
               >
                 Gallery slot {item}
               </div>

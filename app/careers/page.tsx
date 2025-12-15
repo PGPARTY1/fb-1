@@ -46,7 +46,7 @@ export default function CareersPage({
 
   return (
     <div className="space-y-16 pb-20 pt-12">
-      <section className="section space-y-5">
+      <section className="section space-y-5 fade-up">
         <Badge className="bg-emerald-500/20 text-emerald-100">
           We&apos;re hiring
         </Badge>
@@ -74,7 +74,7 @@ export default function CareersPage({
         </div>
         <div className="grid gap-6 lg:grid-cols-3">
           {roles.map((role) => (
-            <Card key={role.title} className="grid-card flex flex-col justify-between">
+            <Card key={role.title} className="grid-card flex flex-col justify-between fade-up">
               <div>
                 <CardHeader className="space-y-2">
                   <CardTitle className="text-xl text-white">

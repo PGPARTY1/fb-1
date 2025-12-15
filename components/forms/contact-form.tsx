@@ -23,6 +23,7 @@ import {
 } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { postJson } from '@/lib/api';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const contactSchema = z.object({
   name: z.string().min(2, 'Name is required'),
@@ -36,6 +37,7 @@ type ContactFormValues = z.infer<typeof contactSchema>;
 export function ContactForm({ presetReason }: { presetReason?: string }) {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [error, setError] = useState<string | null>(null);
+  const isSubmitting = status === 'submitting';
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
@@ -63,7 +65,7 @@ export function ContactForm({ presetReason }: { presetReason?: string }) {
   return (
     <div className="glass border-white/10 p-6">
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6" aria-busy={isSubmitting}>
           <div className="grid gap-4 md:grid-cols-2">
             <FormField
               control={form.control}
@@ -143,8 +145,14 @@ export function ContactForm({ presetReason }: { presetReason?: string }) {
               Message received. We&apos;ll reply from help@pookiestudios.in.
             </p>
           )}
-          <Button type="submit" disabled={status === 'submitting'}>
-            {status === 'submitting' ? 'Sending...' : 'Send message'}
+          {isSubmitting && (
+            <div className="grid gap-2">
+              <Skeleton className="h-2.5 w-1/3 bg-white/10" />
+              <Skeleton className="h-2.5 w-2/3 bg-white/10" />
+            </div>
+          )}
+          <Button type="submit" disabled={isSubmitting} className="smooth-hover">
+            {isSubmitting ? 'Sending...' : 'Send message'}
           </Button>
         </form>
       </Form>

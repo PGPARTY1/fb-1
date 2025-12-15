@@ -3,6 +3,7 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { VireliaHeroCard } from '@/components/home/virelia-hero-card';
 
 const capabilities = [
   {
@@ -60,8 +61,8 @@ export default function Home() {
     <div className="space-y-24 pb-20 pt-12">
       <section className="section pt-6">
         <div className="grid items-center gap-12 lg:grid-cols-2">
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs uppercase tracking-[0.2em] text-slate-200">
+          <div className="space-y-6 fade-up">
+            <div className="pill inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-slate-200">
               <Sparkles size={14} />
               Independent studio from India
             </div>
@@ -90,36 +91,7 @@ export default function Home() {
               </Button>
             </div>
           </div>
-          <div className="glass relative overflow-hidden p-6">
-            <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-purple-500/10" />
-            <div className="relative space-y-4">
-              <Badge variant="secondary" className="bg-white/10 text-white">
-                Now in development
-              </Badge>
-              <h3 className="text-2xl font-semibold text-white">
-                Virelia: Echoes of the Hollow Bloom
-              </h3>
-              <p className="text-slate-200">
-                Narrative action-adventure · Unreal Engine 5.6
-              </p>
-              <p className="text-sm text-slate-300">
-                An atmospheric world with responsive combat and layered
-                exploration. Built with Lumen, Nanite, and a combat sandbox that
-                never stops iterating.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Badge className="bg-indigo-500/20 text-indigo-100">
-                  Lumen + Nanite
-                </Badge>
-                <Badge className="bg-emerald-500/20 text-emerald-100">
-                  Responsive combat
-                </Badge>
-                <Badge className="bg-cyan-500/20 text-cyan-100">
-                  Atmospheric exploration
-                </Badge>
-              </div>
-            </div>
-          </div>
+          <VireliaHeroCard />
         </div>
       </section>
 
@@ -137,8 +109,11 @@ export default function Home() {
           </p>
         </div>
         <div className="grid gap-6 md:grid-cols-2">
-          {capabilities.map((capability) => (
-            <Card key={capability.title} className="grid-card">
+          {capabilities.map((capability, idx) => (
+            <Card
+              key={capability.title}
+              className={`grid-card fade-up ${idx % 2 ? 'fade-up-delayed' : ''}`}
+            >
               <CardHeader>
                 <CardTitle className="text-xl text-white">
                   {capability.title}
@@ -162,10 +137,10 @@ export default function Home() {
           </h2>
         </div>
         <div className="grid gap-6 md:grid-cols-2">
-          {projects.map((project) => (
+          {projects.map((project, idx) => (
             <Card
               key={project.name}
-              className={`grid-card ${project.highlight ? 'border-purple-400/30 bg-purple-500/10 shadow-[0_15px_60px_rgba(118,53,220,0.35)]' : ''}`}
+              className={`grid-card fade-up ${idx % 2 ? 'fade-up-delayed' : ''} ${project.highlight ? 'border-purple-400/30 bg-purple-500/10 shadow-[0_15px_60px_rgba(118,53,220,0.35)]' : ''}`}
             >
               <CardHeader className="space-y-2">
                 <div className="flex items-center gap-3">
@@ -189,7 +164,7 @@ export default function Home() {
       </section>
 
       <section className="section">
-        <div className="glass flex flex-col items-start gap-4 border-white/10 px-8 py-7 sm:flex-row sm:items-center sm:justify-between">
+        <div className="glass fade-up flex flex-col items-start gap-4 border-white/10 px-8 py-7 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm uppercase tracking-[0.2em] text-slate-300">
               Stay in the loop

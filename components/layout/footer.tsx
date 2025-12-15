@@ -29,7 +29,7 @@ export default function Footer() {
             <Link
               key={name}
               href={href}
-              className="flex items-center gap-2 rounded-full border border-white/10 px-3 py-2 text-sm text-slate-300 transition hover:border-white/30 hover:text-white"
+              className="flex items-center gap-2 rounded-full border border-white/10 px-3 py-2 text-sm text-slate-300 transition duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:text-white"
             >
               <Icon size={16} />
               <span>{name}</span>

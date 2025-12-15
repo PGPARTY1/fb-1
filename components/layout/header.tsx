@@ -34,15 +34,21 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'transition hover:text-white',
+                  'relative pb-1 transition-colors duration-200 hover:text-white',
                   active ? 'text-white' : 'text-slate-300'
                 )}
               >
                 {item.name}
+                <span
+                  className={cn(
+                    'absolute left-0 right-0 -bottom-0.5 h-px origin-center scale-x-0 rounded-full bg-white/70 transition-transform duration-200',
+                    active ? 'scale-x-100' : 'hover:scale-x-100'
+                  )}
+                />
               </Link>
             );
           })}
-          <Button asChild size="sm" className="ml-2" variant="secondary">
+          <Button asChild size="sm" className="ml-2 smooth-hover" variant="secondary">
             <Link href="/contact">Get in touch</Link>
           </Button>
         </nav>
